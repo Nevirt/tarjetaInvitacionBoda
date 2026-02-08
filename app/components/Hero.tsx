@@ -7,10 +7,19 @@ import Image from 'next/image'
 import { memo, useEffect, useState } from 'react'
 import FloatingBubbles from './FloatingBubbles'
 import GeometricBackground from './GeometricBackground'
+import PetalExplosion from './PetalExplosion'
 
 function Hero() {
   const config = invitacionConfig
   const [isStarted, setIsStarted] = useState(false)
+  const [isExploding, setIsExploding] = useState(false)
+
+  const handleStart = () => {
+    setIsExploding(true)
+    setTimeout(() => {
+      setIsStarted(true)
+    }, 800) // Delay to let explosion happen before reveal
+  }
 
   // Bloquear scroll hasta abrir invitación
   useEffect(() => {
@@ -572,13 +581,26 @@ function Hero() {
           <motion.div
             className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-paper/95 backdrop-blur-md"
             initial={{ opacity: 1 }}
-            exit={{ opacity: 0, transition: { duration: 1.5, ease: "easeInOut" } }}
+            exit={{ opacity: 0, transition: { duration: 1.5, ease: "easeInOut", delay: 0.5 } }} // Keep visible for explosion
           >
+            {/* Petal Explosion Effect */}
+            <PetalExplosion isActive={isExploding} />
+
+            {/* Golden Line Reveal Effect */}
+            {isExploding && (
+              <motion.div
+                className="absolute top-1/2 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent z-[70]"
+                initial={{ scaleX: 0, opacity: 0 }}
+                animate={{ scaleX: 1, opacity: 1 }}
+                transition={{ duration: 0.6, ease: "easeInOut" }}
+              />
+            )}
+
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 1, delay: 0.2 }}
-              className="text-center"
+              className="text-center relative z-10"
             >
               <div className="text-xl font-serif-sc tracking-[0.3em] text-text-secondary mb-6 uppercase">
                 Invitación Especial
@@ -588,7 +610,7 @@ function Hero() {
               </h1>
 
               <motion.button
-                onClick={() => setIsStarted(true)}
+                onClick={handleStart}
                 whileHover={{ scale: 1.05, letterSpacing: "0.25em" }}
                 whileTap={{ scale: 0.95 }}
                 className="group relative px-12 py-4 bg-transparent border border-accent-rose text-text-primary font-serif-sc tracking-[0.2em] uppercase text-sm overflow-hidden transition-all duration-300 hover:text-white hover:border-transparent"
