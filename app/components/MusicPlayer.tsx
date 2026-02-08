@@ -67,7 +67,7 @@ export default function MusicPlayer({ musicUrl, autoPlay = false }: MusicPlayerP
         animate={{ scale: 1 }}
         transition={{ delay: 1, type: 'spring', stiffness: 200 }}
         onClick={togglePlay}
-        className="w-14 h-14 rounded-full bg-accent-rose/90 hover:bg-accent-rose text-white shadow-lg flex items-center justify-center transition-all duration-300 hover:scale-110"
+        className="w-14 h-14 rounded-full bg-gold/90 hover:bg-gold-dark text-white shadow-lg flex items-center justify-center transition-all duration-300 hover:scale-110"
         aria-label={isPlaying ? 'Pausar música' : 'Reproducir música'}
       >
         {isPlaying ? (
@@ -86,7 +86,7 @@ export default function MusicPlayer({ musicUrl, autoPlay = false }: MusicPlayerP
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           onClick={toggleMute}
-          className="mt-2 w-10 h-10 rounded-full bg-white/80 hover:bg-white text-accent-rose shadow-md flex items-center justify-center transition-all duration-300 text-sm mx-auto"
+          className="mt-2 w-10 h-10 rounded-full bg-white/80 hover:bg-white text-gold shadow-md flex items-center justify-center transition-all duration-300 text-sm mx-auto"
           aria-label={isMuted ? 'Activar sonido' : 'Silenciar'}
         >
           {isMuted ? (

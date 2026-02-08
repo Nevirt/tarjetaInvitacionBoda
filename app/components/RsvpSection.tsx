@@ -42,7 +42,7 @@ export default function RsvpSection() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitSuccess, setSubmitSuccess] = useState(false)
   const [floatingHearts, setFloatingHearts] = useState<FloatingHeart[]>([])
-  
+
   // Estado del flujo multi-paso
   const [paso, setPaso] = useState<'telefono' | 'confirmacion' | 'yaConfirmado' | 'exito'>('telefono')
   const [telefono, setTelefono] = useState('')
@@ -68,7 +68,7 @@ export default function RsvpSection() {
   // Buscar invitado por teléfono
   const handleBuscarInvitado = async (e: FormEvent) => {
     e.preventDefault()
-    
+
     if (!telefono.trim()) {
       setError('Por favor, ingresa tu número de teléfono')
       return
@@ -103,7 +103,7 @@ export default function RsvpSection() {
   // Confirmar asistencia
   const handleConfirmarAsistencia = async (e: FormEvent) => {
     e.preventDefault()
-    
+
     if (!asistencia) {
       setError('Por favor, selecciona si asistirás o no')
       return
@@ -168,10 +168,10 @@ export default function RsvpSection() {
   return (
     <>
       <Section id="rsvp" className="bg-gradient-to-b from-white/50 via-[#FFE5E5]/30 to-white/50 py-16 md:py-24 relative overflow-hidden">
-        <GeometricBackground variant="rose" density="high" />
-        
+        <GeometricBackground variant="gold" density="high" />
+
         {/* Imagen decorativa esquina superior izquierda */}
-        <motion.div 
+        <motion.div
           className="absolute -top-6 left-0 w-48 md:w-64 lg:w-80 z-10 pointer-events-none"
           initial={{ opacity: 0, x: -50 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -182,12 +182,12 @@ export default function RsvpSection() {
           }}
         >
           <motion.div
-            style={{ 
+            style={{
               transformOrigin: "top left",
               willChange: "transform",
               transform: "translate3d(0, 0, 0)",
             }}
-            animate={{ 
+            animate={{
               rotate: [0, 3, 0],
               y: [0, 2, 0]
             }}
@@ -207,9 +207,9 @@ export default function RsvpSection() {
             />
           </motion.div>
         </motion.div>
-        
+
         {/* Imagen decorativa esquina superior derecha (volteada) */}
-        <motion.div 
+        <motion.div
           className="absolute -top-6 right-0 w-48 md:w-64 lg:w-80 z-10 pointer-events-none"
           initial={{ opacity: 0, x: 50 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -220,12 +220,12 @@ export default function RsvpSection() {
           }}
         >
           <motion.div
-            style={{ 
+            style={{
               transformOrigin: "top right",
               willChange: "transform",
               transform: "translate3d(0, 0, 0)",
             }}
-            animate={{ 
+            animate={{
               rotate: [0, -3, 0],
               y: [0, 2, 0]
             }}
@@ -246,7 +246,7 @@ export default function RsvpSection() {
             />
           </motion.div>
         </motion.div>
-        
+
         {/* Floating geometric shapes decorative */}
         {floatingHearts.map((heart, index) => {
           const shapeType = index % 4
@@ -294,11 +294,11 @@ export default function RsvpSection() {
               {shapeType === 2 && (
                 // Circle with gradient
                 <svg viewBox="0 0 100 100" className="w-full h-full">
-                  <circle cx="50" cy="50" r="40" fill="url(#roseGradient)" opacity="0.4" />
+                  <circle cx="50" cy="50" r="40" fill="url(#goldGradient)" opacity="0.4" />
                   <defs>
-                    <linearGradient id="roseGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#FFB6C1" />
-                      <stop offset="100%" stopColor="#FFD7D7" />
+                    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" style={{ stopColor: '#C6A75E', stopOpacity: 0.2 }} />
+                      <stop offset="100%" style={{ stopColor: '#8C6B2F', stopOpacity: 0.1 }} />
                     </linearGradient>
                   </defs>
                 </svg>
@@ -364,7 +364,7 @@ export default function RsvpSection() {
                   }}
                 >
                   <svg className="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
                   </svg>
                 </motion.div>
 
@@ -372,7 +372,7 @@ export default function RsvpSection() {
                   <p className="text-text-primary font-serif text-xl md:text-2xl leading-relaxed max-w-2xl mx-auto">
                     Sería un honor contar con tu presencia en este día tan especial.
                   </p>
-                  
+
                   <p className="text-text-secondary font-sans text-base md:text-lg">
                     Por favor, confirma tu asistencia antes del{' '}
                     <span className="font-bold text-[#D4AF37]">{formattedDeadline}</span>
@@ -393,7 +393,7 @@ export default function RsvpSection() {
                     whileHover={{ x: '100%' }}
                     transition={{ duration: 0.6 }}
                   />
-                  
+
                   <span className="relative z-10">Confirmar asistencia</span>
                   <motion.svg
                     className="w-6 h-6 relative z-10"
@@ -488,7 +488,7 @@ export default function RsvpSection() {
                   transition={{ duration: 1.5, repeat: Infinity }}
                 >
                   <svg viewBox="0 0 24 24" className="w-full h-full" fill="#FFD700">
-                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
                   </svg>
                 </motion.div>
                 <motion.div
@@ -524,11 +524,11 @@ export default function RsvpSection() {
                     <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#D4AF37] to-[#FFD700] flex items-center justify-center flex-shrink-0">
                       {grupoInvitados.grupo[0].asistencia === 'Si' ? (
                         <svg className="w-8 h-8 text-white" viewBox="0 0 24 24" fill="currentColor">
-                          <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+                          <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" />
                         </svg>
                       ) : (
                         <svg className="w-8 h-8 text-white" viewBox="0 0 24 24" fill="currentColor">
-                          <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/>
+                          <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z" />
                         </svg>
                       )}
                     </div>
@@ -545,11 +545,10 @@ export default function RsvpSection() {
                   <div className="bg-white/60 rounded-xl p-4 space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="font-sans text-text-secondary">Estado actual:</span>
-                      <span className={`font-serif text-lg font-bold ${
-                        grupoInvitados.grupo[0].asistencia === 'Si' 
-                          ? 'text-green-600' 
-                          : 'text-red-600'
-                      }`}>
+                      <span className={`font-serif text-lg font-bold ${grupoInvitados.grupo[0].asistencia === 'Si'
+                        ? 'text-green-600'
+                        : 'text-red-600'
+                        }`}>
                         {grupoInvitados.grupo[0].asistencia === 'Si' ? '✓ Confirmado - Asistiré' : '✗ No asistiré'}
                       </span>
                     </div>
@@ -564,8 +563,8 @@ export default function RsvpSection() {
 
                   <div className="mt-4 space-y-2">
                     <p className="text-text-primary font-sans text-sm">
-                      {grupoInvitados.grupo[0].asistencia === 'Si' 
-                        ? '¡Nos vemos en el evento! Estamos muy emocionados de contar contigo.' 
+                      {grupoInvitados.grupo[0].asistencia === 'Si'
+                        ? '¡Nos vemos en el evento! Estamos muy emocionados de contar contigo.'
                         : 'Lamentamos que no puedas asistir. ¡Esperamos verte en otra ocasión!'}
                     </p>
                     <p className="text-text-secondary font-sans text-xs">
@@ -578,7 +577,7 @@ export default function RsvpSection() {
                 <div className="space-y-3">
                   <h4 className="font-sans font-medium text-text-primary flex items-center gap-2">
                     <svg className="w-5 h-5" viewBox="0 0 24 24" fill="#D4AF37">
-                      <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                      <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
                     </svg>
                     Tu grupo ({grupoInvitados.totalPersonas} persona{grupoInvitados.totalPersonas !== 1 ? 's' : ''})
                   </h4>
@@ -626,7 +625,7 @@ export default function RsvpSection() {
             <div className="text-center space-y-4 mb-6">
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-[#D4AF37] to-[#FFD700] shadow-lg">
                 <svg className="w-8 h-8 text-white" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                  <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
                 </svg>
               </div>
               <p className="text-text-secondary font-sans text-base">
@@ -637,7 +636,7 @@ export default function RsvpSection() {
             <div>
               <label htmlFor="telefono" className="block text-text-primary font-sans font-medium mb-2 flex items-center gap-2">
                 <svg className="w-5 h-5" viewBox="0 0 24 24" fill="#D4AF37">
-                  <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                  <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
                 </svg>
                 Teléfono / WhatsApp <span className="text-red-500">*</span>
               </label>
@@ -657,7 +656,7 @@ export default function RsvpSection() {
               {!error && (
                 <p className="text-text-secondary text-xs mt-2 flex items-center gap-1">
                   <svg className="w-3 h-3 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
                   </svg>
                   Puedes usar formato internacional (+595) o local (09)
                 </p>
@@ -669,7 +668,7 @@ export default function RsvpSection() {
                   className="text-red-500 text-sm mt-2 flex items-center gap-1"
                 >
                   <svg className="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2L1 21h22L12 2zm0 3.5L19.5 19h-15L12 5.5zM11 10v4h2v-4h-2zm0 6v2h2v-2h-2z"/>
+                    <path d="M12 2L1 21h22L12 2zm0 3.5L19.5 19h-15L12 5.5zM11 10v4h2v-4h-2zm0 6v2h2v-2h-2z" />
                   </svg>
                   {error}
                 </motion.p>
@@ -723,7 +722,7 @@ export default function RsvpSection() {
                   <div className="flex items-center gap-3 mb-3">
                     <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#D4AF37] to-[#FFD700] flex items-center justify-center flex-shrink-0">
                       <svg className="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
                       </svg>
                     </div>
                     <div>
@@ -744,7 +743,7 @@ export default function RsvpSection() {
                 <div className="space-y-3">
                   <h4 className="font-sans font-medium text-text-primary flex items-center gap-2">
                     <svg className="w-5 h-5" viewBox="0 0 24 24" fill="#D4AF37">
-                      <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                      <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
                     </svg>
                     Invitados confirmados ({grupoInvitados.totalPersonas + (grupoInvitados.lider.acompanantes === null ? numAcompanantes : 0)} persona{(grupoInvitados.totalPersonas + (grupoInvitados.lider.acompanantes === null ? numAcompanantes : 0)) !== 1 ? 's' : ''})
                   </h4>
@@ -785,7 +784,7 @@ export default function RsvpSection() {
                   >
                     <label htmlFor="numAcompanantes" className="block text-text-primary font-sans font-medium flex items-center gap-2">
                       <svg className="w-5 h-5" viewBox="0 0 24 24" fill="#D4AF37">
-                        <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                        <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
                       </svg>
                       ¿Cuántos acompañantes llevarás?
                     </label>
@@ -811,7 +810,7 @@ export default function RsvpSection() {
                       </select>
                       <p className="text-xs text-text-secondary mt-2 flex items-center gap-1">
                         <svg className="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
                         </svg>
                         Selecciona el número total de personas que te acompañarán
                       </p>
@@ -831,17 +830,16 @@ export default function RsvpSection() {
                         setAsistencia('Si')
                         setError('')
                       }}
-                      className={`p-4 rounded-xl border-2 transition-all ${
-                        asistencia === 'Si'
-                          ? 'border-[#D4AF37] bg-[#D4AF37]/10'
-                          : 'border-gray-200 hover:border-[#D4AF37]/50'
-                      }`}
+                      className={`p-4 rounded-xl border-2 transition-all ${asistencia === 'Si'
+                        ? 'border-[#D4AF37] bg-[#D4AF37]/10'
+                        : 'border-gray-200 hover:border-[#D4AF37]/50'
+                        }`}
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
                     >
                       <div className="flex flex-col items-center gap-2">
                         <svg className="w-8 h-8" viewBox="0 0 24 24" fill={asistencia === 'Si' ? '#D4AF37' : '#999'}>
-                          <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+                          <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" />
                         </svg>
                         <span className={`font-serif text-lg ${asistencia === 'Si' ? 'text-[#D4AF37]' : 'text-text-secondary'}`}>
                           Sí, asistiré
@@ -854,17 +852,16 @@ export default function RsvpSection() {
                         setAsistencia('No')
                         setError('')
                       }}
-                      className={`p-4 rounded-xl border-2 transition-all ${
-                        asistencia === 'No'
-                          ? 'border-[#D4AF37] bg-[#D4AF37]/10'
-                          : 'border-gray-200 hover:border-[#D4AF37]/50'
-                      }`}
+                      className={`p-4 rounded-xl border-2 transition-all ${asistencia === 'No'
+                        ? 'border-[#D4AF37] bg-[#D4AF37]/10'
+                        : 'border-gray-200 hover:border-[#D4AF37]/50'
+                        }`}
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
                     >
                       <div className="flex flex-col items-center gap-2">
                         <svg className="w-8 h-8" viewBox="0 0 24 24" fill={asistencia === 'No' ? '#D4AF37' : '#999'}>
-                          <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/>
+                          <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z" />
                         </svg>
                         <span className={`font-serif text-lg ${asistencia === 'No' ? 'text-[#D4AF37]' : 'text-text-secondary'}`}>
                           No podré asistir
@@ -878,7 +875,7 @@ export default function RsvpSection() {
                 <div>
                   <label htmlFor="comentarios" className="block text-text-primary font-sans font-medium mb-2 flex items-center gap-2">
                     <svg className="w-5 h-5" viewBox="0 0 24 24" fill="#D4AF37">
-                      <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/>
+                      <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z" />
                     </svg>
                     Comentarios / Restricciones alimentarias
                   </label>
@@ -899,7 +896,7 @@ export default function RsvpSection() {
                     className="text-red-500 text-sm flex items-center gap-1"
                   >
                     <svg className="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M12 2L1 21h22L12 2zm0 3.5L19.5 19h-15L12 5.5zM11 10v4h2v-4h-2zm0 6v2h2v-2h-2z"/>
+                      <path d="M12 2L1 21h22L12 2zm0 3.5L19.5 19h-15L12 5.5zM11 10v4h2v-4h-2zm0 6v2h2v-2h-2z" />
                     </svg>
                     {error}
                   </motion.p>

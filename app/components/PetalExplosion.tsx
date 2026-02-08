@@ -24,7 +24,7 @@ const PetalExplosion = ({ isActive }: { isActive: boolean }) => {
                 y: 0,
                 rotation: Math.random() * 360,
                 scale: 0.5 + Math.random() * 0.8,
-                color: ['#F4E4E1', '#E8B8B0', '#F8E5D6'][Math.floor(Math.random() * 3)],
+                color: ['#FFFFFF', '#F8F8F6', '#E7D7A5', '#D4AF37'][Math.floor(Math.random() * 4)],
             }))
             setPetals(newPetals)
         }

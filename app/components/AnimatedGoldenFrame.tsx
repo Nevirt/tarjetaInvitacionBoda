@@ -50,11 +50,11 @@ export default function AnimatedGoldenFrame({
       },
       {
         // Rosa elegante
-        bgGradient: 'from-rose-50 via-white to-rose-50',
-        borderColor: 'border-rose-400/60',
-        accentColor: '#E91E63',
-        accentGradient: 'from-rose-400 to-pink-600',
-        shadowColor: 'shadow-rose-200/50',
+        bgGradient: 'from-ivory via-white to-ivory',
+        borderColor: 'border-gold/60',
+        glowColor: 'shadow-[0_0_30px_rgba(255,215,0,0.15)]',
+        accentGradient: 'from-gold to-gold-dark',
+        shadowColor: 'shadow-gold/20',
       },
       {
         // Azul elegante
@@ -220,7 +220,7 @@ export default function AnimatedGoldenFrame({
                 whileInView={{ pathLength: 1, opacity: 0.6 }}
                 transition={{ delay: delay + 0.6, duration: 1.2 }}
               />
-              
+
               {/* Círculos decorativos */}
               <motion.circle
                 cx="20"

@@ -9,32 +9,34 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Colores pastel inspirados en la tarjeta
-        'paper': '#FAF7F2',
-        'rose': '#F4E4E1',
-        'peach': '#F8E5D6',
-        'beige': '#E8DDD4',
-        'sage': '#D4D9C7',
-        'accent-rose': '#E8B8B0',
-        'accent-peach': '#F0C9A8',
-        'text-primary': '#5A4A42',
-        'text-secondary': '#8B7A6F',
+        // Base
+        'ivory': '#F8F8F6',
+        'charcoal': '#111111',
+        // Gold palette
+        'gold': '#C6A75E',
+        'gold-light': '#E7D7A5',
+        'gold-dark': '#8C6B2F',
+        // Text aliases for backward compatibility or easier reading
+        'text-primary': '#111111', // was #5A4A42
+        'text-secondary': '#4A4A4A', // was #8B7A6F
       },
       fontFamily: {
         'serif': ['var(--font-playfair)'],
         'serif-sc': ['var(--font-playfair-sc)', 'serif'],
         'cormorant': ['var(--font-cormorant)', 'serif'],
+        'cinzel': ['var(--font-cinzel)', 'serif'],
         'script': ['var(--font-great-vibes)'],
         'allura': ['var(--font-allura)', 'cursive'],
+        'parisienne': ['var(--font-parisienne)', 'cursive'],
         'sans': ['var(--font-inter)'],
         'handwriting': ['Caveat', 'cursive'],
       },
       backgroundImage: {
         'paper-texture': "url('/paper-texture.png')",
+        'gold-gradient': 'linear-gradient(135deg, #C6A75E 0%, #E7D7A5 50%, #8C6B2F 100%)',
       },
     },
   },
   plugins: [],
 }
 export default config
-

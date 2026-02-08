@@ -10,7 +10,7 @@ interface Particle {
   delay: number
   duration: number
   size: number
-  type: 'golden' | 'rose' | 'pearl' | 'sparkle'
+  type: 'golden' | 'pearl' | 'sparkle'
   direction: number
 }
 
@@ -21,10 +21,10 @@ function FloatingParticlesComponent() {
     // Detectar móviles para reducir carga (OPTIMIZACIÓN ChatGPT #6)
     const isMobile = typeof window !== 'undefined' && window.innerWidth < 768
     const particleCount = isMobile ? 25 : 50 // 50% menos en móvil
-    
+
     // Crear partículas decorativas variadas
     const newParticles: Particle[] = Array.from({ length: particleCount }, (_, i) => {
-      const types: ('golden' | 'rose' | 'pearl' | 'sparkle')[] = ['golden', 'rose', 'pearl', 'sparkle']
+      const types: ('golden' | 'pearl' | 'sparkle')[] = ['golden', 'pearl', 'sparkle']
       return {
         id: i,
         x: Math.random() * 100, // Posición inicial X aleatoria
@@ -47,17 +47,11 @@ function FloatingParticlesComponent() {
           gradient: ['#FFD700', '#FFA500', '#FFD700'],
           glow: 'rgba(255, 215, 0, 0.8)',
         }
-      case 'rose':
-        return {
-          fill: '#E8B8B0',
-          gradient: ['#F4E4E1', '#E8B8B0', '#F4E4E1'],
-          glow: 'rgba(232, 184, 176, 0.6)',
-        }
       case 'pearl':
         return {
-          fill: '#F8E5D6',
-          gradient: ['#FFFFFF', '#F8E5D6', '#FFFFFF'],
-          glow: 'rgba(248, 229, 214, 0.5)',
+          fill: '#F8F8F6',
+          gradient: ['#FFFFFF', '#F8F8F6', '#FFFFFF'],
+          glow: 'rgba(248, 248, 246, 0.5)',
         }
       case 'sparkle':
         return {
@@ -76,7 +70,7 @@ function FloatingParticlesComponent() {
 
   const getParticleShape = (type: string, id: number) => {
     const colors = getParticleColor(type)
-    
+
     switch (type) {
       case 'golden':
         // Estrella dorada brillante
@@ -97,22 +91,7 @@ function FloatingParticlesComponent() {
             <circle cx="50" cy="50" r="8" fill={colors.fill} opacity="0.7" />
           </svg>
         )
-      
-      case 'rose':
-        // Círculo suave rosa
-        return (
-          <svg width="100%" height="100%" viewBox="0 0 100 100">
-            <defs>
-              <radialGradient id={`roseGrad-${id}`}>
-                <stop offset="0%" stopColor={colors.gradient[0]} stopOpacity="0.9" />
-                <stop offset="100%" stopColor={colors.gradient[1]} stopOpacity="0.6" />
-              </radialGradient>
-            </defs>
-            <circle cx="50" cy="50" r="35" fill={`url(#roseGrad-${id})`} opacity="0.8" />
-            <circle cx="50" cy="50" r="20" fill={colors.fill} opacity="0.6" />
-          </svg>
-        )
-      
+
       case 'pearl':
         // Perla brillante
         return (
@@ -128,7 +107,23 @@ function FloatingParticlesComponent() {
             <ellipse cx="35" cy="35" rx="12" ry="18" fill="#FFFFFF" opacity="0.6" />
           </svg>
         )
-      
+
+      case 'pearl':
+        // Perla brillante
+        return (
+          <svg width="100%" height="100%" viewBox="0 0 100 100">
+            <defs>
+              <radialGradient id={`pearlGrad-${id}`} cx="30%" cy="30%">
+                <stop offset="0%" stopColor="#FFFFFF" stopOpacity="1" />
+                <stop offset="50%" stopColor={colors.gradient[1]} stopOpacity="0.8" />
+                <stop offset="100%" stopColor={colors.gradient[2]} stopOpacity="0.6" />
+              </radialGradient>
+            </defs>
+            <circle cx="50" cy="50" r="40" fill={`url(#pearlGrad-${id})`} opacity="0.85" />
+            <ellipse cx="35" cy="35" rx="12" ry="18" fill="#FFFFFF" opacity="0.6" />
+          </svg>
+        )
+
       case 'sparkle':
         // Chispa dorada
         return (
@@ -148,7 +143,7 @@ function FloatingParticlesComponent() {
             <circle cx="50" cy="50" r="6" fill={colors.fill} opacity="0.8" />
           </svg>
         )
-      
+
       default:
         return null
     }
@@ -160,7 +155,7 @@ function FloatingParticlesComponent() {
         const colors = getParticleColor(particle.type)
         const distanceX = Math.cos((particle.direction * Math.PI) / 180) * 50
         const distanceY = Math.sin((particle.direction * Math.PI) / 180) * 50
-        
+
         return (
           <motion.div
             key={particle.id}

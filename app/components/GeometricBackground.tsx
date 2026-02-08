@@ -21,8 +21,8 @@ interface GeometricBackgroundProps {
   className?: string
 }
 
-function GeometricBackgroundComponent({ 
-  variant = 'mixed', 
+function GeometricBackgroundComponent({
+  variant = 'mixed',
   density = 'medium',
   className = ''
 }: GeometricBackgroundProps) {
@@ -31,7 +31,7 @@ function GeometricBackgroundComponent({
   useEffect(() => {
     // Detectar móviles para reducir carga (OPTIMIZACIÓN ChatGPT #6)
     const isMobile = typeof window !== 'undefined' && window.innerWidth < 768
-    
+
     // Reducir cantidad moderadamente para fluidez
     let shapeCount = density === 'low' ? 6 : density === 'medium' ? 10 : 14
     if (isMobile) {
@@ -40,7 +40,7 @@ function GeometricBackgroundComponent({
     const types: GeometricShape['type'][] = [
       'hexagon', 'hexagon-outline', 'hexagon-nested', 'circle', 'triangle', 'lines'
     ]
-    
+
     const generatedShapes: GeometricShape[] = Array.from({ length: shapeCount }, (_, i) => ({
       id: i,
       x: -5 + Math.random() * 110,
@@ -52,48 +52,48 @@ function GeometricBackgroundComponent({
       type: types[Math.floor(Math.random() * types.length)],
       opacity: 0.2 + Math.random() * 0.3,
     }))
-    
+
     setShapes(generatedShapes)
   }, [density])
 
   const getColorByVariant = (type: string) => {
     const colors = {
       gold: {
-        fill: '#D4AF37',
-        stroke: '#FFD700',
-        secondary: '#F0E6D2',
+        fill: '#C6A75E',
+        stroke: '#E7D7A5',
+        secondary: '#F8F8F6',
       },
-      rose: {
-        fill: '#FFB6C1',
-        stroke: '#FFD7D7',
-        secondary: '#FFC0CB',
+      rose: { // Keeping for safety but making it gold-ish
+        fill: '#C6A75E',
+        stroke: '#E7D7A5',
+        secondary: '#F8F8F6',
       },
-      blue: {
-        fill: '#4FC3F7',
-        stroke: '#81D4FA',
-        secondary: '#B3E5FC',
+      blue: { // Keeping for safety but making it charcoal-ish
+        fill: '#111111',
+        stroke: '#4A4A4A',
+        secondary: '#E7D7A5',
       },
       sepia: {
-        fill: '#8B7355',
-        stroke: '#A0826D',
-        secondary: '#C9B8A0',
+        fill: '#8C6B2F',
+        stroke: '#C6A75E',
+        secondary: '#E7D7A5',
       },
       mixed: {
         fill: (i: number) => {
-          const palette = ['#D4AF37', '#FFB6C1', '#8B7355', '#F0E6D2']
+          const palette = ['#C6A75E', '#FFFFFF', '#8C6B2F', '#F8F8F6']
           return palette[i % palette.length]
         },
         stroke: (i: number) => {
-          const palette = ['#FFD700', '#FFD7D7', '#A0826D', '#D4AF37']
+          const palette = ['#E7D7A5', '#F8F8F6', '#C6A75E', '#D4AF37']
           return palette[i % palette.length]
         },
         secondary: (i: number) => {
-          const palette = ['#F0E6D2', '#FFC0CB', '#C9B8A0', '#FFE5B4']
+          const palette = ['#F8F8F6', '#E7D7A5', '#FFF9F0', '#FFFFFF']
           return palette[i % palette.length]
         },
       },
     }
-    
+
     return colors[variant]
   }
 
@@ -106,126 +106,126 @@ function GeometricBackgroundComponent({
       case 'hexagon':
         return (
           <svg viewBox="0 0 100 100" className="w-full h-full">
-            <polygon 
-              points="50,5 90,25 90,75 50,95 10,75 10,25" 
-              fill={fill} 
+            <polygon
+              points="50,5 90,25 90,75 50,95 10,75 10,25"
+              fill={fill}
               opacity="0.25"
             />
           </svg>
         )
-      
+
       case 'hexagon-outline':
         return (
           <svg viewBox="0 0 100 100" className="w-full h-full">
-            <polygon 
-              points="50,5 90,25 90,75 50,95 10,75 10,25" 
-              fill="none" 
-              stroke={stroke} 
-              strokeWidth="4" 
+            <polygon
+              points="50,5 90,25 90,75 50,95 10,75 10,25"
+              fill="none"
+              stroke={stroke}
+              strokeWidth="4"
               opacity="0.4"
             />
           </svg>
         )
-      
+
       case 'hexagon-nested':
         return (
           <svg viewBox="0 0 100 100" className="w-full h-full">
-            <polygon 
-              points="50,5 90,25 90,75 50,95 10,75 10,25" 
-              fill="none" 
-              stroke={stroke} 
-              strokeWidth="3" 
+            <polygon
+              points="50,5 90,25 90,75 50,95 10,75 10,25"
+              fill="none"
+              stroke={stroke}
+              strokeWidth="3"
               opacity="0.35"
             />
-            <polygon 
-              points="50,20 75,32.5 75,67.5 50,80 25,67.5 25,32.5" 
-              fill="none" 
-              stroke={stroke} 
-              strokeWidth="2.5" 
+            <polygon
+              points="50,20 75,32.5 75,67.5 50,80 25,67.5 25,32.5"
+              fill="none"
+              stroke={stroke}
+              strokeWidth="2.5"
               opacity="0.3"
             />
-            <polygon 
-              points="50,35 60,40 60,60 50,65 40,60 40,40" 
-              fill={fill} 
+            <polygon
+              points="50,35 60,40 60,60 50,65 40,60 40,40"
+              fill={fill}
               opacity="0.2"
             />
           </svg>
         )
-      
+
       case 'circle':
         return (
           <svg viewBox="0 0 100 100" className="w-full h-full">
-            <circle 
-              cx="50" 
-              cy="50" 
-              r="40" 
-              fill="none" 
-              stroke={stroke} 
-              strokeWidth="3" 
+            <circle
+              cx="50"
+              cy="50"
+              r="40"
+              fill="none"
+              stroke={stroke}
+              strokeWidth="3"
               opacity="0.35"
             />
-            <circle 
-              cx="50" 
-              cy="50" 
-              r="25" 
-              fill="none" 
-              stroke={stroke} 
-              strokeWidth="2.5" 
+            <circle
+              cx="50"
+              cy="50"
+              r="25"
+              fill="none"
+              stroke={stroke}
+              strokeWidth="2.5"
               opacity="0.3"
             />
-            <circle 
-              cx="50" 
-              cy="50" 
-              r="10" 
-              fill={fill} 
+            <circle
+              cx="50"
+              cy="50"
+              r="10"
+              fill={fill}
               opacity="0.25"
             />
           </svg>
         )
-      
+
       case 'triangle':
         return (
           <svg viewBox="0 0 100 100" className="w-full h-full">
-            <polygon 
-              points="50,10 90,85 10,85" 
-              fill="none" 
-              stroke={stroke} 
-              strokeWidth="3.5" 
+            <polygon
+              points="50,10 90,85 10,85"
+              fill="none"
+              stroke={stroke}
+              strokeWidth="3.5"
               opacity="0.35"
             />
-            <polygon 
-              points="50,30 70,70 30,70" 
-              fill={fill} 
+            <polygon
+              points="50,30 70,70 30,70"
+              fill={fill}
               opacity="0.2"
             />
           </svg>
         )
-      
+
       case 'lines':
         return (
           <svg viewBox="0 0 100 100" className="w-full h-full">
-            <line 
-              x1="20" y1="50" x2="80" y2="50" 
-              stroke={stroke} 
-              strokeWidth="2.5" 
+            <line
+              x1="20" y1="50" x2="80" y2="50"
+              stroke={stroke}
+              strokeWidth="2.5"
               opacity="0.35"
             />
-            <line 
-              x1="50" y1="20" x2="50" y2="80" 
-              stroke={stroke} 
-              strokeWidth="2.5" 
+            <line
+              x1="50" y1="20" x2="50" y2="80"
+              stroke={stroke}
+              strokeWidth="2.5"
               opacity="0.35"
             />
-            <line 
-              x1="30" y1="30" x2="70" y2="70" 
-              stroke={stroke} 
-              strokeWidth="2.5" 
+            <line
+              x1="30" y1="30" x2="70" y2="70"
+              stroke={stroke}
+              strokeWidth="2.5"
               opacity="0.3"
             />
-            <line 
-              x1="70" y1="30" x2="30" y2="70" 
-              stroke={stroke} 
-              strokeWidth="2.5" 
+            <line
+              x1="70" y1="30" x2="30" y2="70"
+              stroke={stroke}
+              strokeWidth="2.5"
               opacity="0.3"
             />
             <circle cx="50" cy="50" r="7" fill={fill} opacity="0.4" />
@@ -235,7 +235,7 @@ function GeometricBackgroundComponent({
             <circle cx="50" cy="80" r="5" fill={stroke} opacity="0.35" />
           </svg>
         )
-      
+
       default:
         return null
     }
@@ -277,7 +277,7 @@ function GeometricBackgroundComponent({
           {renderShape(shape, index)}
         </motion.div>
       ))}
-      
+
       {/* Subtle gradient overlay for depth */}
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/3 to-transparent pointer-events-none" />
     </div>

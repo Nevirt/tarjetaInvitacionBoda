@@ -35,7 +35,7 @@ export default function Modal({ isOpen, onClose, children, title }: ModalProps) 
             >
               {/* Header con botón cerrar */}
               {title && (
-                <div className="flex items-center justify-between p-6 border-b border-beige/50">
+                <div className="flex items-center justify-between p-6 border-b border-gold/20">
                   <h2 className="text-2xl font-serif text-text-primary">{title}</h2>
                   <button
                     onClick={onClose}
@@ -46,7 +46,7 @@ export default function Modal({ isOpen, onClose, children, title }: ModalProps) 
                   </button>
                 </div>
               )}
-              
+
               {/* Contenido */}
               <div className="p-6">
                 {children}

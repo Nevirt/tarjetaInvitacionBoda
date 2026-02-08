@@ -11,7 +11,7 @@ interface Bubble {
   delay: number
   duration: number
   opacity: number
-  color: 'rose' | 'beige' | 'gold' | 'pearl'
+  color: 'ivory' | 'gold' | 'pearl'
 }
 
 interface GoldenParticle {
@@ -31,7 +31,7 @@ function FloatingBubblesComponent() {
   useEffect(() => {
     // Detectar móviles para reducir carga
     const isMobile = typeof window !== 'undefined' && window.innerWidth < 768
-    
+
     // Crear burbujas/humo suaves
     const bubbleCount = isMobile ? 10 : 18
     const newBubbles: Bubble[] = Array.from({ length: bubbleCount }, (_, i) => ({
@@ -42,7 +42,7 @@ function FloatingBubblesComponent() {
       delay: Math.random() * 5,
       duration: 20 + Math.random() * 15, // Movimiento visible
       opacity: 0.08 + Math.random() * 0.12, // MÁS VISIBLES
-      color: ['rose', 'beige', 'gold', 'pearl'][Math.floor(Math.random() * 4)] as Bubble['color'],
+      color: ['ivory', 'gold', 'pearl'][Math.floor(Math.random() * 3)] as Bubble['color'],
     }))
 
     // Crear partículas doradas pequeñas (confetti)
@@ -63,16 +63,14 @@ function FloatingBubblesComponent() {
 
   const getBubbleColor = (color: Bubble['color']) => {
     switch (color) {
-      case 'rose':
-        return 'radial-gradient(circle, rgba(248,228,214,0.7) 0%, rgba(232,184,176,0.4) 50%, transparent 100%)'
-      case 'beige':
-        return 'radial-gradient(circle, rgba(250,247,242,0.8) 0%, rgba(237,231,220,0.5) 50%, transparent 100%)'
+      case 'ivory':
+        return 'radial-gradient(circle, rgba(248,248,246,0.8) 0%, rgba(240,240,238,0.5) 50%, transparent 100%)'
       case 'gold':
         return 'radial-gradient(circle, rgba(255,229,180,0.6) 0%, rgba(212,175,55,0.3) 50%, transparent 100%)'
       case 'pearl':
         return 'radial-gradient(circle, rgba(255,255,255,0.7) 0%, rgba(248,245,240,0.4) 50%, transparent 100%)'
       default:
-        return 'radial-gradient(circle, rgba(250,247,242,0.5) 0%, transparent 100%)'
+        return 'radial-gradient(circle, rgba(248,248,246,0.5) 0%, transparent 100%)'
     }
   }
 
@@ -111,7 +109,7 @@ function FloatingBubblesComponent() {
           }}
         >
           {/* Blur interno para efecto humo */}
-          <div 
+          <div
             className="absolute inset-0 rounded-full blur-2xl"
             style={{
               background: getBubbleColor(bubble.color),
@@ -153,7 +151,7 @@ function FloatingBubblesComponent() {
           }}
         >
           {/* Partícula dorada circular */}
-          <div 
+          <div
             className="w-full h-full rounded-full"
             style={{
               background: 'radial-gradient(circle, rgba(255,215,0,0.8) 0%, rgba(212,175,55,0.6) 50%, transparent 100%)',
@@ -164,7 +162,7 @@ function FloatingBubblesComponent() {
       ))}
 
       {/* Overlay de textura suave opcional */}
-      <div 
+      <div
         className="absolute inset-0 opacity-40"
         style={{
           background: 'radial-gradient(ellipse at top left, rgba(248,228,214,0.15) 0%, transparent 50%), radial-gradient(ellipse at bottom right, rgba(255,229,180,0.12) 0%, transparent 50%)',

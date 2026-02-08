@@ -83,7 +83,7 @@ function Hero() {
   const minutes = eventDate.getMinutes().toString().padStart(2, '0')
 
   return (
-    <div className="relative min-h-[100dvh] flex items-center justify-center overflow-hidden bg-gradient-to-b from-[#FAF7F2] via-[#FFF9F0] to-[#FAF7F2]">
+    <div className="relative min-h-[100dvh] flex items-center justify-center overflow-hidden bg-ivory">
 
       {/* Efecto de burbujas/humo etéreo de fondo */}
       <FloatingBubbles />
@@ -179,7 +179,7 @@ function Hero() {
             className="object-contain transform scale-x-[-1]"
             style={{
               opacity: 1,
-              filter: 'drop-shadow(0 10px 30px rgba(212,175,55,0.18))',
+              filter: 'drop-shadow(0 10px 30px rgba(198,167,94,0.18))',
               willChange: 'transform',
             }}
             priority
@@ -229,7 +229,7 @@ function Hero() {
             className="object-contain"
             style={{
               opacity: 1,
-              filter: 'drop-shadow(0 10px 28px rgba(212,175,55,0.12))',
+              filter: 'drop-shadow(0 10px 28px rgba(198,167,94,0.12))',
               willChange: 'transform',
             }}
             priority
@@ -287,9 +287,9 @@ function Hero() {
               <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                   <linearGradient id="goldenGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" style={{ stopColor: '#FFD700', stopOpacity: 0.8 }} />
-                    <stop offset="50%" style={{ stopColor: '#D4AF37', stopOpacity: 1 }} />
-                    <stop offset="100%" style={{ stopColor: '#FFD700', stopOpacity: 0.8 }} />
+                    <stop offset="0%" style={{ stopColor: '#C6A75E', stopOpacity: 0.8 }} />
+                    <stop offset="50%" style={{ stopColor: '#E7D7A5', stopOpacity: 1 }} />
+                    <stop offset="100%" style={{ stopColor: '#8C6B2F', stopOpacity: 0.8 }} />
                   </linearGradient>
                   <filter id="glow">
                     <feGaussianBlur stdDeviation="3" result="coloredBlur" />
@@ -349,10 +349,10 @@ function Hero() {
                     strokeWidth="6"
                     strokeLinecap="round"
                   />
-                  <circle cx="10" cy="10" r="5" fill="#FFD700" opacity="0.8" />
+                  <circle cx="10" cy="10" r="5" fill="#E7D7A5" opacity="0.8" />
                   <path
                     d="M 15 15 L 35 15 L 15 35 Z"
-                    fill="#D4AF37"
+                    fill="#C6A75E"
                     opacity="0.3"
                   />
                 </svg>
@@ -373,10 +373,10 @@ function Hero() {
                     strokeWidth="6"
                     strokeLinecap="round"
                   />
-                  <circle cx="90" cy="10" r="5" fill="#FFD700" opacity="0.8" />
+                  <circle cx="90" cy="10" r="5" fill="#E7D7A5" opacity="0.8" />
                   <path
                     d="M 85 15 L 65 15 L 85 35 Z"
-                    fill="#D4AF37"
+                    fill="#C6A75E"
                     opacity="0.3"
                   />
                 </svg>
@@ -397,10 +397,10 @@ function Hero() {
                     strokeWidth="6"
                     strokeLinecap="round"
                   />
-                  <circle cx="10" cy="90" r="5" fill="#FFD700" opacity="0.8" />
+                  <circle cx="10" cy="90" r="5" fill="#E7D7A5" opacity="0.8" />
                   <path
                     d="M 15 85 L 35 85 L 15 65 Z"
-                    fill="#D4AF37"
+                    fill="#C6A75E"
                     opacity="0.3"
                   />
                 </svg>
@@ -421,10 +421,10 @@ function Hero() {
                     strokeWidth="6"
                     strokeLinecap="round"
                   />
-                  <circle cx="90" cy="90" r="5" fill="#FFD700" opacity="0.8" />
+                  <circle cx="90" cy="90" r="5" fill="#E7D7A5" opacity="0.8" />
                   <path
                     d="M 85 85 L 65 85 L 85 65 Z"
-                    fill="#D4AF37"
+                    fill="#C6A75E"
                     opacity="0.3"
                   />
                 </svg>
@@ -432,7 +432,7 @@ function Hero() {
 
               {/* Partículas doradas flotantes en las esquinas */}
               <motion.div
-                className="absolute top-8 left-8 w-2 h-2 rounded-full bg-amber-400"
+                className="absolute top-8 left-8 w-2 h-2 rounded-full bg-gold-light"
                 animate={{
                   y: [0, -10, 0],
                   opacity: [0.3, 0.8, 0.3],
@@ -445,7 +445,7 @@ function Hero() {
                 }}
               />
               <motion.div
-                className="absolute top-8 right-8 w-2 h-2 rounded-full bg-amber-400"
+                className="absolute top-8 right-8 w-2 h-2 rounded-full bg-gold-light"
                 animate={{
                   y: [0, -10, 0],
                   opacity: [0.3, 0.8, 0.3],
@@ -459,7 +459,7 @@ function Hero() {
                 }}
               />
               <motion.div
-                className="absolute bottom-8 left-8 w-2 h-2 rounded-full bg-amber-400"
+                className="absolute bottom-8 left-8 w-2 h-2 rounded-full bg-gold-light"
                 animate={{
                   y: [0, -10, 0],
                   opacity: [0.3, 0.8, 0.3],
@@ -473,7 +473,7 @@ function Hero() {
                 }}
               />
               <motion.div
-                className="absolute bottom-8 right-8 w-2 h-2 rounded-full bg-amber-400"
+                className="absolute bottom-8 right-8 w-2 h-2 rounded-full bg-gold-light"
                 animate={{
                   y: [0, -10, 0],
                   opacity: [0.3, 0.8, 0.3],
@@ -500,7 +500,7 @@ function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.7, duration: 0.6 }}
-              className="text-xl sm:text-2xl md:text-3xl font-serif-sc text-text-primary mb-6 sm:mb-8 tracking-widest uppercase"
+              className="text-xl sm:text-2xl md:text-3xl font-cinzel text-charcoal mb-6 sm:mb-8 tracking-widest uppercase"
             >
               {config.eventTitle}
             </motion.div>
@@ -510,7 +510,7 @@ function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.9, duration: 0.6 }}
-              className="text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-allura mb-8 sm:mb-10 md:mb-12 leading-tight golden-shine golden-glow relative px-2 py-4"
+              className="text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-script mb-8 sm:mb-10 md:mb-12 leading-tight golden-shine golden-glow relative px-2 py-4"
             >
               {config.honoreeName}
             </motion.h1>
@@ -538,15 +538,15 @@ function Hero() {
               </div>
 
               {/* Separador vertical con brillo */}
-              <div className="h-12 sm:h-16 md:h-20 w-px bg-gradient-to-b from-transparent via-amber-300/40 to-transparent"></div>
+              <div className="h-12 sm:h-16 md:h-20 w-px bg-gradient-to-b from-transparent via-gold/40 to-transparent"></div>
 
               {/* Mes - Script elegante con brillo dorado */}
-              <div className="text-3xl sm:text-4xl md:text-6xl font-allura golden-shine golden-glow lowercase">
+              <div className="text-3xl sm:text-4xl md:text-6xl font-script golden-shine golden-glow lowercase">
                 {month}
               </div>
 
               {/* Separador vertical con brillo */}
-              <div className="h-12 sm:h-16 md:h-20 w-px bg-gradient-to-b from-transparent via-amber-300/40 to-transparent"></div>
+              <div className="h-12 sm:h-16 md:h-20 w-px bg-gradient-to-b from-transparent via-gold/40 to-transparent"></div>
 
               {/* Año - Número grande con brillo dorado */}
               <div className="text-4xl sm:text-5xl md:text-7xl font-cormorant font-bold golden-shine golden-glow">
@@ -579,7 +579,7 @@ function Hero() {
       <AnimatePresence>
         {!isStarted && (
           <motion.div
-            className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-paper/95 backdrop-blur-md"
+            className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-ivory/95 backdrop-blur-md"
             initial={{ opacity: 1 }}
             exit={{ opacity: 0, transition: { duration: 1.5, ease: "easeInOut", delay: 0.5 } }} // Keep visible for explosion
           >
@@ -589,7 +589,7 @@ function Hero() {
             {/* Golden Line Reveal Effect */}
             {isExploding && (
               <motion.div
-                className="absolute top-1/2 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent z-[70]"
+                className="absolute top-1/2 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#C6A75E] to-transparent z-[70]"
                 initial={{ scaleX: 0, opacity: 0 }}
                 animate={{ scaleX: 1, opacity: 1 }}
                 transition={{ duration: 0.6, ease: "easeInOut" }}
@@ -602,10 +602,10 @@ function Hero() {
               transition={{ duration: 1, delay: 0.2 }}
               className="text-center relative z-10"
             >
-              <div className="text-xl font-serif-sc tracking-[0.3em] text-text-secondary mb-6 uppercase">
+              <div className="text-xl font-cinzel tracking-[0.3em] text-text-secondary mb-6 uppercase">
                 Invitación Especial
               </div>
-              <h1 className="text-6xl sm:text-8xl font-allura text-text-primary mb-12 golden-glow">
+              <h1 className="text-6xl sm:text-8xl font-script text-text-primary mb-12 golden-glow">
                 {config.honoreeName}
               </h1>
 
@@ -613,10 +613,10 @@ function Hero() {
                 onClick={handleStart}
                 whileHover={{ scale: 1.05, letterSpacing: "0.25em" }}
                 whileTap={{ scale: 0.95 }}
-                className="group relative px-12 py-4 bg-transparent border border-accent-rose text-text-primary font-serif-sc tracking-[0.2em] uppercase text-sm overflow-hidden transition-all duration-300 hover:text-white hover:border-transparent"
+                className="group relative px-12 py-4 bg-transparent border border-gold text-charcoal font-cinzel tracking-[0.2em] uppercase text-sm overflow-hidden transition-all duration-300 hover:text-white hover:border-transparent"
               >
                 <span className="relative z-10 transition-colors duration-300">Abrir Invitación</span>
-                <div className="absolute inset-0 bg-accent-rose transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left ease-out"></div>
+                <div className="absolute inset-0 bg-gradient-to-r from-gold to-gold-dark transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left ease-out"></div>
               </motion.button>
             </motion.div>
           </motion.div>
