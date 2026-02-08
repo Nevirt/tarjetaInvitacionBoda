@@ -22,7 +22,10 @@ const config: Config = {
       },
       fontFamily: {
         'serif': ['var(--font-playfair)'],
+        'serif-sc': ['var(--font-playfair-sc)', 'serif'],
+        'cormorant': ['var(--font-cormorant)', 'serif'],
         'script': ['var(--font-great-vibes)'],
+        'allura': ['var(--font-allura)', 'cursive'],
         'sans': ['var(--font-inter)'],
         'handwriting': ['Caveat', 'cursive'],
       },

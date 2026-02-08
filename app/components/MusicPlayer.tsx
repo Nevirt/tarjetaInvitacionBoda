@@ -5,9 +5,10 @@ import { motion } from 'framer-motion'
 
 interface MusicPlayerProps {
   musicUrl: string
+  autoPlay?: boolean
 }
 
-export default function MusicPlayer({ musicUrl }: MusicPlayerProps) {
+export default function MusicPlayer({ musicUrl, autoPlay = false }: MusicPlayerProps) {
   const [isPlaying, setIsPlaying] = useState(false)
   const [isMuted, setIsMuted] = useState(true)
   const audioRef = useRef<HTMLAudioElement>(null)
@@ -18,6 +19,19 @@ export default function MusicPlayer({ musicUrl }: MusicPlayerProps) {
       audioRef.current.muted = true
     }
   }, [])
+
+  useEffect(() => {
+    if (autoPlay && audioRef.current && !isPlaying) {
+      if (isMuted) {
+        audioRef.current.muted = false
+        setIsMuted(false)
+      }
+      audioRef.current.play().catch((error) => {
+        console.error('Error al reproducir audio automáticamente:', error)
+      })
+      setIsPlaying(true)
+    }
+  }, [autoPlay])
 
   const togglePlay = () => {
     if (audioRef.current) {
@@ -47,7 +61,7 @@ export default function MusicPlayer({ musicUrl }: MusicPlayerProps) {
   return (
     <div className="fixed bottom-6 right-6 z-40">
       <audio ref={audioRef} src={musicUrl} loop />
-      
+
       <motion.button
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
@@ -66,7 +80,7 @@ export default function MusicPlayer({ musicUrl }: MusicPlayerProps) {
           </svg>
         )}
       </motion.button>
-      
+
       {isPlaying && (
         <motion.button
           initial={{ opacity: 0, y: 10 }}

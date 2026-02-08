@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Playfair_Display, Great_Vibes, Inter } from 'next/font/google'
+import { Playfair_Display, Playfair_Display_SC, Cormorant_Garamond, Great_Vibes, Allura, Inter } from 'next/font/google'
 import './globals.css'
 
 // Configuración de fuentes de Google Fonts
@@ -10,10 +10,31 @@ const playfair = Playfair_Display({
   display: 'swap',
 })
 
+const playfairSC = Playfair_Display_SC({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  variable: '--font-playfair-sc',
+  display: 'swap',
+})
+
+const cormorant = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-cormorant',
+  display: 'swap',
+})
+
 const greatVibes = Great_Vibes({
   subsets: ['latin'],
   weight: ['400'],
   variable: '--font-great-vibes',
+  display: 'swap',
+})
+
+const allura = Allura({
+  subsets: ['latin'],
+  weight: ['400'],
+  variable: '--font-allura',
   display: 'swap',
 })
 
@@ -42,7 +63,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="es" className={`${playfair.variable} ${greatVibes.variable} ${inter.variable}`}>
+    <html lang="es" className={`${playfair.variable} ${playfairSC.variable} ${cormorant.variable} ${greatVibes.variable} ${allura.variable} ${inter.variable}`}>
       <body className="min-h-screen">
         {children}
       </body>
