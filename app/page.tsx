@@ -8,6 +8,7 @@ import Footer from './components/Footer'
 import FloatingPetals from './components/FloatingPetals'
 import GoldenGlitter from './components/GoldenGlitter'
 import FloatingParticles from './components/FloatingParticles'
+import UnionSection from './components/UnionSection'
 
 /**
  * PÁGINA PRINCIPAL DE LA INVITACIÓN
@@ -27,6 +28,9 @@ export default function Home() {
       <FloatingParticles />
 
       <Hero />
+
+      {/* Sección Editorial "Nuestra Unión" */}
+      <UnionSection />
 
       <Countdown />
 

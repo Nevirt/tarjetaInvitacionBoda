@@ -76,7 +76,7 @@ export default function AnimatedGoldenFrame({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-50px' }}
       transition={{ delay, duration: 0.6, ease: 'easeOut' }}
-      className="relative w-full max-w-5xl mx-auto px-4"
+      className="relative w-full max-w-5xl mx-auto px-4 z-[100]"
     >
       {/* Marco principal profesional */}
       <motion.div

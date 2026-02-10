@@ -30,6 +30,48 @@ export interface InvitacionConfig {
   acknowledgementsTitle: string;
   acknowledgements: string[];
 
+  // Mensaje de Unión (Sección Editorial)
+  unionMessage: string;
+
+  // Texto ancla emocional (frase central que toca el corazón)
+  emotionalAnchorText?: string;
+
+  // Iniciales de la pareja (presencia humana)
+  coupleInitials?: string; // Ejemplo: "F & M"
+
+  // Timeline moments - Para la experiencia celestial única
+  timelineMoments?: {
+    ella: Array<{
+      year: string;
+      caption: string;
+      image: string;
+      category?: 'journey' | 'achievement' | 'special';
+      quote?: string;
+    }>;
+    el: Array<{
+      year: string;
+      caption: string;
+      image: string;
+      category?: 'journey' | 'achievement' | 'special';
+      quote?: string;
+    }>;
+    union: Array<{
+      year: string;
+      caption: string;
+      image: string;
+      quote?: string;
+    }>;
+  };
+
+  // Historia de la pareja (Capítulos interactivos)
+  storyChapters?: Array<{
+    title: string;
+    subtitle: string;
+    content: string;
+    icon: 'beginning' | 'journey' | 'challenges' | 'love';
+    images?: string[]; // Rutas a imágenes para el carrusel
+  }>;
+
   // Agradecimientos especiales con marcos de texto profesionales
   specialAcknowledgements?: Array<{
     text: string;
@@ -74,6 +116,79 @@ export const invitacionConfig: InvitacionConfig = {
     "Agradecemos profundamente a todos los que han sido parte de este camino.",
     "Gracias a nuestra familia por su apoyo incondicional.",
     "A nuestros amigos y compañeros por acompañarnos en cada paso.",
+  ],
+
+  unionMessage: "Con la bendición de nuestras familias\ntenemos el honor de invitarlos...",
+
+  // Texto ancla emocional - LA FRASE QUE TOCA EL CORAZÓN
+  emotionalAnchorText: "No fue casualidad. Fue elección.",
+
+  // Iniciales de la pareja - Presencia humana
+  coupleInitials: "F & M",
+
+  // Timeline moments - Experiencia celestial única
+  timelineMoments: {
+    ella: [
+      { year: "2018", caption: "Nuevos horizontes", image: "/photos/special1.jpg", category: "journey", quote: "Cada paso me acercaba a ti..." },
+      { year: "2019", caption: "Creciendo", image: "/photos/family1.jpg", category: "achievement", quote: "Aprendiendo a ser quien soy" },
+      { year: "2020", caption: "Descubriendo", image: "/photos/friends1.jpg", category: "special", quote: "La vida me preparaba para nuestro encuentro" },
+    ],
+    el: [
+      { year: "2018", caption: "Nuevos caminos", image: "/photos/special3.jpg", category: "journey", quote: "Sin saber que te estaba buscando..." },
+      { year: "2019", caption: "Avanzando", image: "/photos/family2.jpg", category: "achievement", quote: "Construyendo mi historia" },
+      { year: "2020", caption: "Explorando", image: "/photos/friends2.jpg", category: "special", quote: "El destino tejía nuestros caminos" },
+    ],
+    union: [
+      { year: "2021", caption: "Nos encontramos", image: "/photos/special2.jpg", quote: "Y todo cobró sentido" },
+      { year: "2022", caption: "Juntos", image: "/photos/special4.jpg", quote: "Escribiendo nuestra historia" },
+      { year: "2024", caption: "Para siempre", image: "/photos/special5.jpg", quote: "El comienzo de nuestra eternidad" },
+    ],
+  },
+
+  // Historia de la pareja (Capítulos interactivos)
+  storyChapters: [
+    {
+      title: "El Comienzo",
+      subtitle: "Donde todo empezó",
+      content: "Cada gran historia tiene un comienzo mágico. La nuestra comenzó en un momento inesperado, cuando nuestros caminos se cruzaron y supimos que algo especial estaba por comenzar. Fue el inicio de una aventura que cambiaría nuestras vidas para siempre.",
+      icon: 'beginning' as const,
+      images: [
+        'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=800',
+        'https://images.unsplash.com/photo-1519741497674-611481863552?w=800',
+        'https://images.unsplash.com/photo-1529634597217-09e7a7e0f4b0?w=800'
+      ]
+    },
+    {
+      title: "El Camino",
+      subtitle: "Juntos paso a paso",
+      content: "Hemos recorrido un camino lleno de momentos inolvidables. Cada experiencia compartida, cada risa, cada sueño cumplido nos ha unido más. Este viaje nos ha enseñado el valor de caminar juntos, apoyándonos mutuamente en cada paso del camino.",
+      icon: 'journey' as const,
+      images: [
+        'https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?w=800',
+        'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800'
+      ]
+    },
+    {
+      title: "Los Desafíos",
+      subtitle: "Superando juntos",
+      content: "No todo ha sido fácil, pero cada desafío nos ha fortalecido. Hemos aprendido que el amor verdadero no se trata de evitar las tormentas, sino de aprender a bailar bajo la lluvia. Juntos hemos superado obstáculos que nos han hecho más fuertes y más unidos.",
+      icon: 'challenges' as const,
+      images: [
+        'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800',
+        'https://images.unsplash.com/photo-1606800052052-a08af7148866?w=800'
+      ]
+    },
+    {
+      title: "El Amor",
+      subtitle: "Lo que nos une",
+      content: "El amor que compartimos es el hilo dorado que une todos los capítulos de nuestra historia. Es la razón por la que estamos aquí hoy, celebrando con ustedes. Un amor que crece cada día, que nos inspira a ser mejores y que nos llena de gratitud por este viaje compartido.",
+      icon: 'love' as const,
+      images: [
+        'https://images.unsplash.com/photo-1525258437537-a5c86e8e9e1f?w=800',
+        'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=800',
+        'https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=800'
+      ]
+    }
   ],
 
   // Agradecimientos especiales con marcos de texto profesionales y modernos

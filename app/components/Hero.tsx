@@ -6,7 +6,7 @@ import MusicPlayer from './MusicPlayer'
 import Image from 'next/image'
 import { memo, useEffect, useState } from 'react'
 import FloatingBubbles from './FloatingBubbles'
-import GeometricBackground from './GeometricBackground'
+import EtherealBackground from './EtherealBackground'
 import PetalExplosion from './PetalExplosion'
 
 function Hero() {
@@ -83,13 +83,13 @@ function Hero() {
   const minutes = eventDate.getMinutes().toString().padStart(2, '0')
 
   return (
-    <div className="relative min-h-[100dvh] flex items-center justify-center overflow-hidden bg-ivory">
+    <div className="relative min-h-[100dvh] flex items-center justify-center overflow-hidden">
 
       {/* Efecto de burbujas/humo etéreo de fondo */}
       <FloatingBubbles />
 
-      {/* Fondo geométrico elegante */}
-      <GeometricBackground variant="mixed" density="medium" />
+      {/* Fondo Etéreo Premium (Reemplaza al Geométrico) */}
+      <EtherealBackground />
 
       {/* FLORES ANIMADAS DE FONDO - Diseño Aesthetic Premium */}
 
@@ -276,23 +276,31 @@ function Hero() {
             transition={{ duration: 1.2, ease: 'easeOut' }}
             className="relative z-20 text-center px-4 sm:px-6 md:px-8 py-12 sm:py-16 md:py-20 max-w-5xl mx-auto w-full"
           >
-            {/* Marco dorado elegante con animación */}
+            {/* Marco Poligonal (Hexágono Alargado) */}
             <motion.div
-              className="absolute inset-4 sm:inset-6 md:inset-12 pointer-events-none"
-              initial={{ opacity: 0, scale: 0.9 }}
+              className="absolute inset-0 sm:inset-4 md:inset-8 pointer-events-none"
+              initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1, delay: 0.8 }}
             >
-              {/* Marco exterior dorado */}
-              <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              {/* Fondo con Clip Path y Backdrop Blur */}
+              <div
+                className="absolute inset-0 bg-white/40 backdrop-blur-sm -z-10"
+                style={{
+                  clipPath: 'polygon(50% 0%, 100% 10%, 100% 90%, 50% 100%, 0% 90%, 0% 10%)'
+                }}
+              />
+
+              {/* SVG para los bordes dorados */}
+              <svg className="absolute inset-0 w-full h-full overflow-visible" viewBox="0 0 100 100" preserveAspectRatio="none">
                 <defs>
-                  <linearGradient id="goldenGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" style={{ stopColor: '#C6A75E', stopOpacity: 0.8 }} />
+                  <linearGradient id="goldenGradientFrame" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style={{ stopColor: '#C6A75E', stopOpacity: 1 }} />
                     <stop offset="50%" style={{ stopColor: '#E7D7A5', stopOpacity: 1 }} />
-                    <stop offset="100%" style={{ stopColor: '#8C6B2F', stopOpacity: 0.8 }} />
+                    <stop offset="100%" style={{ stopColor: '#8C6B2F', stopOpacity: 1 }} />
                   </linearGradient>
-                  <filter id="glow">
-                    <feGaussianBlur stdDeviation="3" result="coloredBlur" />
+                  <filter id="glowFrame">
+                    <feGaussianBlur stdDeviation="1" result="coloredBlur" />
                     <feMerge>
                       <feMergeNode in="coloredBlur" />
                       <feMergeNode in="SourceGraphic" />
@@ -300,276 +308,122 @@ function Hero() {
                   </filter>
                 </defs>
 
-                {/* Marco rectangular con esquinas decorativas */}
-                <motion.rect
-                  x="2"
-                  y="2"
-                  width="calc(100% - 4px)"
-                  height="calc(100% - 4px)"
+                {/* Borde Exterior */}
+                <motion.path
+                  d="M50 0 L100 10 L100 90 L50 100 L0 90 L0 10 Z"
                   fill="none"
-                  stroke="url(#goldenGradient)"
-                  strokeWidth="3"
-                  filter="url(#glow)"
-                  rx="8"
+                  stroke="url(#goldenGradientFrame)"
+                  strokeWidth="1.5"
+                  vectorEffect="non-scaling-stroke"
+                  filter="url(#glowFrame)"
                   initial={{ pathLength: 0, opacity: 0 }}
                   animate={{ pathLength: 1, opacity: 1 }}
-                  transition={{ duration: 2, delay: 0.9, ease: "easeInOut" }}
+                  transition={{ duration: 2.5, delay: 0.9, ease: "easeInOut" }}
                 />
 
-                {/* Línea interior para efecto doble marco */}
-                <motion.rect
-                  x="8"
-                  y="8"
-                  width="calc(100% - 16px)"
-                  height="calc(100% - 16px)"
+                {/* Borde Interior (Doble línea) - Ajustado ligeramente hacia adentro */}
+                <motion.path
+                  d="M50 1.5 L98.5 11 L98.5 89 L50 98.5 L1.5 89 L1.5 11 Z"
                   fill="none"
-                  stroke="url(#goldenGradient)"
-                  strokeWidth="1.5"
-                  opacity="0.6"
-                  rx="6"
+                  stroke="url(#goldenGradientFrame)"
+                  strokeWidth="0.8"
+                  vectorEffect="non-scaling-stroke"
+                  opacity="0.7"
                   initial={{ pathLength: 0, opacity: 0 }}
-                  animate={{ pathLength: 1, opacity: 0.6 }}
-                  transition={{ duration: 2, delay: 1.1, ease: "easeInOut" }}
+                  animate={{ pathLength: 1, opacity: 0.7 }}
+                  transition={{ duration: 2.5, delay: 1.2, ease: "easeInOut" }}
                 />
               </svg>
 
-              {/* Esquinas decorativas con detalles dorados */}
-              {/* Esquina superior izquierda */}
+              {/* Decoraciones en las puntas (opcional, para reforzar el estilo premium) */}
               <motion.div
-                className="absolute -top-1 -left-1 w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16"
+                className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-gold rotate-45"
                 initial={{ opacity: 0, scale: 0 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.6, delay: 1.3 }}
-              >
-                <svg viewBox="0 0 100 100" className="w-full h-full">
-                  <path
-                    d="M 10 50 L 10 10 L 50 10"
-                    fill="none"
-                    stroke="url(#goldenGradient)"
-                    strokeWidth="6"
-                    strokeLinecap="round"
-                  />
-                  <circle cx="10" cy="10" r="5" fill="#E7D7A5" opacity="0.8" />
-                  <path
-                    d="M 15 15 L 35 15 L 15 35 Z"
-                    fill="#C6A75E"
-                    opacity="0.3"
-                  />
-                </svg>
-              </motion.div>
-
-              {/* Esquina superior derecha */}
-              <motion.div
-                className="absolute -top-1 -right-1 w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16"
-                initial={{ opacity: 0, scale: 0 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.6, delay: 1.4 }}
-              >
-                <svg viewBox="0 0 100 100" className="w-full h-full">
-                  <path
-                    d="M 50 10 L 90 10 L 90 50"
-                    fill="none"
-                    stroke="url(#goldenGradient)"
-                    strokeWidth="6"
-                    strokeLinecap="round"
-                  />
-                  <circle cx="90" cy="10" r="5" fill="#E7D7A5" opacity="0.8" />
-                  <path
-                    d="M 85 15 L 65 15 L 85 35 Z"
-                    fill="#C6A75E"
-                    opacity="0.3"
-                  />
-                </svg>
-              </motion.div>
-
-              {/* Esquina inferior izquierda */}
-              <motion.div
-                className="absolute -bottom-1 -left-1 w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16"
-                initial={{ opacity: 0, scale: 0 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.6, delay: 1.5 }}
-              >
-                <svg viewBox="0 0 100 100" className="w-full h-full">
-                  <path
-                    d="M 10 50 L 10 90 L 50 90"
-                    fill="none"
-                    stroke="url(#goldenGradient)"
-                    strokeWidth="6"
-                    strokeLinecap="round"
-                  />
-                  <circle cx="10" cy="90" r="5" fill="#E7D7A5" opacity="0.8" />
-                  <path
-                    d="M 15 85 L 35 85 L 15 65 Z"
-                    fill="#C6A75E"
-                    opacity="0.3"
-                  />
-                </svg>
-              </motion.div>
-
-              {/* Esquina inferior derecha */}
-              <motion.div
-                className="absolute -bottom-1 -right-1 w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16"
-                initial={{ opacity: 0, scale: 0 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.6, delay: 1.6 }}
-              >
-                <svg viewBox="0 0 100 100" className="w-full h-full">
-                  <path
-                    d="M 50 90 L 90 90 L 90 50"
-                    fill="none"
-                    stroke="url(#goldenGradient)"
-                    strokeWidth="6"
-                    strokeLinecap="round"
-                  />
-                  <circle cx="90" cy="90" r="5" fill="#E7D7A5" opacity="0.8" />
-                  <path
-                    d="M 85 85 L 65 85 L 85 65 Z"
-                    fill="#C6A75E"
-                    opacity="0.3"
-                  />
-                </svg>
-              </motion.div>
-
-              {/* Partículas doradas flotantes en las esquinas */}
-              <motion.div
-                className="absolute top-8 left-8 w-2 h-2 rounded-full bg-gold-light"
-                animate={{
-                  y: [0, -10, 0],
-                  opacity: [0.3, 0.8, 0.3],
-                  scale: [1, 1.5, 1],
-                }}
-                transition={{
-                  duration: 3,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
+                transition={{ delay: 2 }}
               />
               <motion.div
-                className="absolute top-8 right-8 w-2 h-2 rounded-full bg-gold-light"
-                animate={{
-                  y: [0, -10, 0],
-                  opacity: [0.3, 0.8, 0.3],
-                  scale: [1, 1.5, 1],
-                }}
-                transition={{
-                  duration: 3,
-                  delay: 0.5,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-              />
-              <motion.div
-                className="absolute bottom-8 left-8 w-2 h-2 rounded-full bg-gold-light"
-                animate={{
-                  y: [0, -10, 0],
-                  opacity: [0.3, 0.8, 0.3],
-                  scale: [1, 1.5, 1],
-                }}
-                transition={{
-                  duration: 3,
-                  delay: 1,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-              />
-              <motion.div
-                className="absolute bottom-8 right-8 w-2 h-2 rounded-full bg-gold-light"
-                animate={{
-                  y: [0, -10, 0],
-                  opacity: [0.3, 0.8, 0.3],
-                  scale: [1, 1.5, 1],
-                }}
-                transition={{
-                  duration: 3,
-                  delay: 1.5,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
+                className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-3 h-3 bg-gold rotate-45"
+                initial={{ opacity: 0, scale: 0 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 2.1 }}
               />
             </motion.div>
-            {/* Fondo sutil para el contenido dentro del marco */}
-            <motion.div
-              className="absolute inset-6 sm:inset-8 md:inset-12 lg:inset-16 bg-white/30 backdrop-blur-sm rounded-lg -z-10"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 1.0 }}
-            />
 
-            {/* Título del evento - Serif elegante */}
+            {/* Título Superior - SAVE THE DATE style */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.7, duration: 0.6 }}
-              className="text-xl sm:text-2xl md:text-3xl font-cinzel text-charcoal mb-6 sm:mb-8 tracking-widest uppercase"
+              transition={{ delay: 1.0, duration: 0.8 }}
+              className="text-sm sm:text-base md:text-lg font-cinzel font-bold text-charcoal tracking-[0.3em] uppercase mb-4"
             >
-              {config.eventTitle}
+              RESERVA LA FECHA
             </motion.div>
 
-            {/* Nombre de la homenajeada - Script elegante y grande con brillo dorado */}
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
+            {/* Subtítulo - for the wedding of style */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.9, duration: 0.6 }}
-              className="text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-script mb-8 sm:mb-10 md:mb-12 leading-tight golden-shine golden-glow relative px-2 py-4"
+              transition={{ delay: 1.1, duration: 0.8 }}
+              className="text-xl sm:text-2xl md:text-3xl font-cormorant italic text-text-secondary mb-8 sm:mb-10 font-medium"
+            >
+              {config.eventTitle.toLowerCase()}
+            </motion.div>
+
+            {/* Nombre Principal - SHANAIAH style (Serif Display Uppercase) */}
+            <motion.h1
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 1.2, duration: 0.8 }}
+              className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-cinzel text-charcoal mb-6 leading-tight golden-text-shadow px-2"
             >
               {config.honoreeName}
             </motion.h1>
 
-            {/* Subtítulo elegante */}
+            {/* Divisor Decorativo - and style */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.0, duration: 0.6 }}
-              className="text-lg sm:text-xl md:text-2xl font-cormorant italic text-text-secondary mb-8 sm:mb-10 md:mb-12 tracking-wide px-2"
+              initial={{ opacity: 0, scaleX: 0 }}
+              animate={{ opacity: 1, scaleX: 1 }}
+              transition={{ delay: 1.3, duration: 0.8 }}
+              className="flex items-center justify-center gap-4 mb-8 sm:mb-10"
             >
-              Acompáñanos a celebrar este día especial
+              <div className="h-px w-12 sm:w-20 bg-gold/50"></div>
+              <div className="font-script text-3xl text-gold">y</div> {/* Decorative & or y */}
+              <div className="h-px w-12 sm:w-20 bg-gold/50"></div>
             </motion.div>
 
-            {/* Fecha - Diseño estructurado como en la referencia */}
+            {/* Fecha - SAT | 08 16 | 2026 style */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.1, duration: 0.6 }}
-              className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 md:gap-6 mb-6 sm:mb-8 px-2"
+              transition={{ delay: 1.4, duration: 0.8 }}
+              className="flex items-center justify-center gap-3 sm:gap-4 md:gap-6 mb-6 text-charcoal font-cinzel font-semibold tracking-widest text-sm sm:text-lg md:text-xl"
             >
-              {/* Día - Número grande con brillo dorado */}
-              <div className="text-4xl sm:text-5xl md:text-7xl font-cormorant font-bold golden-shine golden-glow">
-                {day}
-              </div>
-
-              {/* Separador vertical con brillo */}
-              <div className="h-12 sm:h-16 md:h-20 w-px bg-gradient-to-b from-transparent via-gold/40 to-transparent"></div>
-
-              {/* Mes - Script elegante con brillo dorado */}
-              <div className="text-3xl sm:text-4xl md:text-6xl font-script golden-shine golden-glow lowercase">
-                {month}
-              </div>
-
-              {/* Separador vertical con brillo */}
-              <div className="h-12 sm:h-16 md:h-20 w-px bg-gradient-to-b from-transparent via-gold/40 to-transparent"></div>
-
-              {/* Año - Número grande con brillo dorado */}
-              <div className="text-4xl sm:text-5xl md:text-7xl font-cormorant font-bold golden-shine golden-glow">
-                {year}
-              </div>
+              <span>{dayName.toUpperCase().substring(0, 3)}.</span>
+              <span className="text-gold">|</span>
+              <span>{month.toUpperCase().substring(0, 3)} • {day.toString().padStart(2, '0')}</span>
+              <span className="text-gold">|</span>
+              <span>{year}</span>
             </motion.div>
 
-            {/* Hora - Destacada y más grande */}
+            {/* Ubicación - san francisco style */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.2, duration: 0.6 }}
-              className="space-y-2 px-2"
+              transition={{ delay: 1.5, duration: 0.8 }}
+              className="text-lg sm:text-xl md:text-2xl font-cormorant italic text-text-secondary mb-8 px-4"
             >
-              <div className="text-2xl sm:text-3xl md:text-5xl font-cormorant font-semibold mb-2 golden-shine golden-glow">
-                {hours}:{minutes} HS.
-              </div>
-              <div className="text-sm sm:text-base md:text-lg font-sans text-text-secondary">
-                {config.eventLocationName}
-              </div>
-              <div className="text-xs sm:text-sm md:text-base font-sans text-text-secondary">
-                {config.eventAddress}
-              </div>
+              {config.eventLocationName.toLowerCase()}
+            </motion.div>
+
+            {/* Footer - formal invitation to follow style */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1.6, duration: 0.8 }}
+              className="text-xs sm:text-sm font-sans tracking-widest uppercase text-text-secondary/80 mb-8"
+            >
+              celebración formal a continuación
             </motion.div>
           </motion.div>
         )}

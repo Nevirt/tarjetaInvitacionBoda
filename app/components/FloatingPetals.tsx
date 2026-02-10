@@ -24,7 +24,7 @@ function FloatingPetalsComponent() {
     // Detectar móviles para reducir carga (OPTIMIZACIÓN ChatGPT #6)
     const isMobile = typeof window !== 'undefined' && window.innerWidth < 768
     const petalCount = isMobile ? 12 : 20 // 40% menos en móvil
-    
+
     // Crear múltiples pétalos con propiedades aleatorias
     const newPetals: Petal[] = Array.from({ length: petalCount }, (_, i) => ({
       id: i,
@@ -41,7 +41,7 @@ function FloatingPetalsComponent() {
   }, [])
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-[25] overflow-hidden">
+    <div className="fixed inset-0 pointer-events-none z-[100] overflow-hidden">
       {petals.map((petal) => {
         // Variaciones de formas de pétalos
         const petalTypes = [
@@ -78,16 +78,16 @@ function FloatingPetalsComponent() {
           />,
         ]
         const selectedPetal = petalTypes[petal.id % petalTypes.length]
-        
+
         // Calcular posiciones en píxeles basadas en viewport
         const vwToPx = windowWidth / 100
         const vhToPx = windowHeight / 100
-        
+
         const startX = (petal.x * vwToPx) - (petal.size / 2)
         const startY = (petal.y * vhToPx) - (petal.size / 2)
         const endX = startX + (120 * vwToPx)
         const endY = startY + (petal.fallDistance * vhToPx)
-        
+
         return (
           <motion.div
             key={petal.id}
