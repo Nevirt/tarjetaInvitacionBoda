@@ -3,13 +3,14 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform, useSpring, MotionValue } from 'framer-motion'
 
-// Componente individual de línea con scroll
+// Componente individual de línea con scroll y efecto orgánico
 function AnimatedFluidLine({
     pathData,
     stroke,
     strokeWidth = 2,
     opacity = 0.6,
     scrollYProgress,
+    scaleOffset = 1,
     className
 }: {
     pathData: string
@@ -17,13 +18,10 @@ function AnimatedFluidLine({
     strokeWidth?: number
     opacity?: number
     scrollYProgress: MotionValue<number>
+    scaleOffset?: number
     className?: string
 }) {
-    // Transform scroll progress to pathLength (0 to 1)
-    // Usando un rango más amplio para que siga mejor el scroll
     const pathLength = useTransform(scrollYProgress, [0, 1], [0, 1])
-
-    // Add spring physics for smoother animation
     const smoothPathLength = useSpring(pathLength, {
         stiffness: 100,
         damping: 30,
@@ -40,7 +38,8 @@ function AnimatedFluidLine({
             strokeLinecap="round"
             style={{
                 pathLength: smoothPathLength,
-                opacity
+                opacity,
+                scaleX: scaleOffset
             }}
         />
     )
@@ -50,12 +49,20 @@ export default function FluidConnectingLines() {
     const containerRef = useRef<HTMLDivElement>(null)
 
     // Scroll tracking basado en el contenedor específico
-    // offset: cuando el START del elemento llega al END del viewport, comenzar
-    // cuando el END del elemento llega al START del viewport, terminar
     const { scrollYProgress } = useScroll({
         target: containerRef,
         offset: ["start end", "end start"]
     })
+
+    // Suavizamos el progreso para animación de turbulencia
+    const smoothProgress = useSpring(scrollYProgress, {
+        stiffness: 50,
+        damping: 20
+    })
+
+    // Animación de turbulencia: cambia mientras haces scroll para efecto "vivo"
+    const baseFrequencyX = useTransform(smoothProgress, [0, 0.5, 1], ["0.008", "0.015", "0.012"])
+    const baseFrequencyY = useTransform(smoothProgress, [0, 0.5, 1], ["0.012", "0.02", "0.015"])
 
     // Paths para crear el efecto de múltiples líneas entrelazadas
     // Línea principal izquierda (rosa)
@@ -147,8 +154,68 @@ export default function FluidConnectingLines() {
                 style={{ position: 'absolute', top: 0, left: 0 }}
             >
                 <defs>
-                    {/* Gradientes fluidos para rosa */}
-                    <linearGradient id="fluid-rose-1" x1="0%" y1="0%" x2="0%" y2="100%">
+                    {/* ===== FILTROS DE TURBULENCIA ORGÁNICA ===== */}
+
+                    {/* Filtro de energía fluida para Rosa */}
+                    <filter id="organic-energy-rose" x="-50%" y="-50%" width="200%" height="200%">
+                        <motion.feTurbulence
+                            type="fractalNoise"
+                            baseFrequency={baseFrequencyX}
+                            numOctaves={4}
+                            seed={1}
+                            result="noise"
+                        />
+                        <feDisplacementMap
+                            in="SourceGraphic"
+                            in2="noise"
+                            scale={25}
+                            xChannelSelector="R"
+                            yChannelSelector="G"
+                            result="displacement"
+                        />
+                        <feGaussianBlur stdDeviation="1.5" result="blur" />
+                        <feMerge>
+                            <feMergeNode in="blur" />
+                            <feMergeNode in="displacement" />
+                        </feMerge>
+                    </filter>
+
+                    {/* Filtro de energía fluida para Azul */}
+                    <filter id="organic-energy-blue" x="-50%" y="-50%" width="200%" height="200%">
+                        <motion.feTurbulence
+                            type="fractalNoise"
+                            baseFrequency={baseFrequencyY}
+                            numOctaves={4}
+                            seed={2}
+                            result="noise"
+                        />
+                        <feDisplacementMap
+                            in="SourceGraphic"
+                            in2="noise"
+                            scale={25}
+                            xChannelSelector="R"
+                            yChannelSelector="G"
+                            result="displacement"
+                        />
+                        <feGaussianBlur stdDeviation="1.5" result="blur" />
+                        <feMerge>
+                            <feMergeNode in="blur" />
+                            <feMergeNode in="displacement" />
+                        </feMerge>
+                    </filter>
+
+                    {/* Glow suave para partículas */}
+                    <filter id="soft-glow">
+                        <feGaussianBlur stdDeviation="6" result="coloredBlur" />
+                        <feMerge>
+                            <feMergeNode in="coloredBlur" />
+                            <feMergeNode in="coloredBlur" />
+                            <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                    </filter>
+
+                    {/* Gradientes ricos para las líneas */}
+                    <linearGradient id="fluid-rose-main" x1="0%" y1="0%" x2="0%" y2="100%">
                         <stop offset="0%" stopColor="rgba(251, 207, 232, 0.9)" />
                         <stop offset="25%" stopColor="rgba(251, 113, 133, 0.85)" />
                         <stop offset="50%" stopColor="rgba(244, 63, 94, 0.8)" />
@@ -163,174 +230,144 @@ export default function FluidConnectingLines() {
                     </linearGradient>
 
                     {/* Gradientes fluidos para azul */}
-                    <linearGradient id="fluid-blue-1" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stopColor="rgba(224, 242, 254, 0.9)" />
-                        <stop offset="25%" stopColor="rgba(147, 197, 253, 0.85)" />
-                        <stop offset="50%" stopColor="rgba(96, 165, 250, 0.8)" />
-                        <stop offset="75%" stopColor="rgba(59, 130, 246, 0.7)" />
-                        <stop offset="100%" stopColor="rgba(37, 99, 235, 0.6)" />
+                    <linearGradient id="fluid-blue-main" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stopColor="rgba(186, 230, 253, 0)" />
+                        <stop offset="20%" stopColor="rgba(147, 197, 253, 0.6)" />
+                        <stop offset="50%" stopColor="rgba(96, 165, 250, 0.9)" />
+                        <stop offset="80%" stopColor="rgba(59, 130, 246, 1)" />
+                        <stop offset="100%" stopColor="rgba(37, 99, 235, 0.8)" />
                     </linearGradient>
-
-                    <linearGradient id="fluid-blue-2" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stopColor="rgba(186, 230, 253, 0.7)" />
-                        <stop offset="50%" stopColor="rgba(96, 165, 250, 0.6)" />
-                        <stop offset="100%" stopColor="rgba(59, 130, 246, 0.5)" />
-                    </linearGradient>
-
-                    {/* Glow ultra fuerte */}
-                    <filter id="ultra-glow-rose">
-                        <feGaussianBlur stdDeviation="8" result="coloredBlur" />
-                        <feMerge>
-                            <feMergeNode in="coloredBlur" />
-                            <feMergeNode in="coloredBlur" />
-                            <feMergeNode in="coloredBlur" />
-                            <feMergeNode in="SourceGraphic" />
-                        </feMerge>
-                    </filter>
-
-                    <filter id="ultra-glow-blue">
-                        <feGaussianBlur stdDeviation="8" result="coloredBlur" />
-                        <feMerge>
-                            <feMergeNode in="coloredBlur" />
-                            <feMergeNode in="coloredBlur" />
-                            <feMergeNode in="coloredBlur" />
-                            <feMergeNode in="SourceGraphic" />
-                        </feMerge>
-                    </filter>
-
-                    {/* Glow para partículas */}
-                    <filter id="particle-glow">
-                        <feGaussianBlur stdDeviation="4" result="coloredBlur" />
-                        <feMerge>
-                            <feMergeNode in="coloredBlur" />
-                            <feMergeNode in="coloredBlur" />
-                            <feMergeNode in="SourceGraphic" />
-                        </feMerge>
-                    </filter>
                 </defs>
 
-                {/* LÍNEAS ROSA - Múltiples capas para efecto fluido */}
-                <g filter="url(#ultra-glow-rose)">
+                {/* ===== LÍNEAS ROSA CON EFECTO ORGÁNICO ===== */}
+                <g filter="url(#organic-energy-rose)">
+                    {/* Hebra principal */}
                     <AnimatedFluidLine
                         pathData={roseMainPath}
-                        stroke="url(#fluid-rose-1)"
-                        strokeWidth={3}
-                        opacity={0.9}
+                        stroke="url(#fluid-rose-main)"
+                        strokeWidth={4}
+                        opacity={0.95}
                         scrollYProgress={scrollYProgress}
                     />
+                    {/* Hebra fantasma 1 - más fina y con offset */}
                     <AnimatedFluidLine
                         pathData={roseSecondary1}
-                        stroke="url(#fluid-rose-2)"
+                        stroke="rgba(251, 113, 133, 0.4)"
                         strokeWidth={2}
-                        opacity={0.6}
+                        opacity={0.5}
                         scrollYProgress={scrollYProgress}
+                        scaleOffset={1.02}
                     />
+                    {/* Hebra fantasma 2 - efecto de eco */}
                     <AnimatedFluidLine
                         pathData={roseSecondary2}
-                        stroke="url(#fluid-rose-2)"
-                        strokeWidth={2}
-                        opacity={0.6}
+                        stroke="rgba(244, 63, 94, 0.3)"
+                        strokeWidth={1.5}
+                        opacity={0.4}
                         scrollYProgress={scrollYProgress}
+                        scaleOffset={0.98}
                     />
                 </g>
 
-                {/* LÍNEAS AZUL - Múltiples capas para efecto fluido */}
-                <g filter="url(#ultra-glow-blue)">
+                {/* ===== LÍNEAS AZUL CON EFECTO ORGÁNICO ===== */}
+                <g filter="url(#organic-energy-blue)">
+                    {/* Hebra principal */}
                     <AnimatedFluidLine
                         pathData={blueMainPath}
-                        stroke="url(#fluid-blue-1)"
-                        strokeWidth={3}
-                        opacity={0.9}
+                        stroke="url(#fluid-blue-main)"
+                        strokeWidth={4}
+                        opacity={0.95}
                         scrollYProgress={scrollYProgress}
                     />
+                    {/* Hebra fantasma 1 */}
                     <AnimatedFluidLine
                         pathData={blueSecondary1}
-                        stroke="url(#fluid-blue-2)"
+                        stroke="rgba(96, 165, 250, 0.4)"
                         strokeWidth={2}
-                        opacity={0.6}
+                        opacity={0.5}
                         scrollYProgress={scrollYProgress}
+                        scaleOffset={1.02}
                     />
+                    {/* Hebra fantasma 2 */}
                     <AnimatedFluidLine
                         pathData={blueSecondary2}
-                        stroke="url(#fluid-blue-2)"
-                        strokeWidth={2}
-                        opacity={0.6}
+                        stroke="rgba(59, 130, 246, 0.3)"
+                        strokeWidth={1.5}
+                        opacity={0.4}
                         scrollYProgress={scrollYProgress}
+                        scaleOffset={0.98}
                     />
                 </g>
 
-                {/* PARTÍCULAS BRILLANTES - Rosa (más cantidad) */}
-                {[...Array(15)].map((_, i) => (
+                {/* ===== PARTÍCULAS CON EFECTO BLOOM ===== */}
+                {[...Array(12)].map((_, i) => (
                     <motion.circle
-                        key={`rose - particle - ${i} `}
-                        r="2"
-                        fill={i % 3 === 0 ? "rgba(251, 207, 232, 0.9)" : i % 3 === 1 ? "rgba(251, 113, 133, 0.8)" : "rgba(244, 63, 94, 0.7)"}
-                        filter="url(#particle-glow)"
+                        key={`rose-bloom-${i}`}
+                        r="3"
+                        fill={i % 2 === 0 ? "rgba(251, 113, 133, 0.8)" : "rgba(244, 63, 94, 0.6)"}
+                        filter="url(#soft-glow)"
                         initial={{ opacity: 0 }}
                         animate={{
-                            opacity: [0, 1, 0.8, 1, 0],
-                            r: [1.5, 2.5, 2, 3, 1.5],
-                            scale: [1, 1.3, 1, 1.5, 1]
+                            opacity: [0, 0.8, 0.6, 1, 0],
+                            r: [2, 4, 3, 5, 2],
                         }}
                         transition={{
-                            duration: 3 + (i * 0.2),
-                            delay: i * 0.2,
+                            duration: 4 + (i * 0.3),
+                            delay: i * 0.4,
                             repeat: Infinity,
-                            repeatDelay: 0.5
+                            repeatDelay: 1
                         }}
                     >
                         <animateMotion
-                            dur={`${10 + i} s`}
+                            dur={`${12 + i * 2}s`}
                             repeatCount="indefinite"
-                            begin={`${i * 0.3} s`}
+                            begin={`${i * 0.4}s`}
                             path={i % 3 === 0 ? roseMainPath : i % 3 === 1 ? roseSecondary1 : roseSecondary2}
                         />
                     </motion.circle>
                 ))}
 
-                {/* PARTÍCULAS BRILLANTES - Azul (más cantidad) */}
-                {[...Array(15)].map((_, i) => (
+                {[...Array(12)].map((_, i) => (
                     <motion.circle
-                        key={`blue - particle - ${i} `}
-                        r="2"
-                        fill={i % 3 === 0 ? "rgba(224, 242, 254, 0.9)" : i % 3 === 1 ? "rgba(147, 197, 253, 0.8)" : "rgba(96, 165, 250, 0.7)"}
-                        filter="url(#particle-glow)"
+                        key={`blue-bloom-${i}`}
+                        r="3"
+                        fill={i % 2 === 0 ? "rgba(96, 165, 250, 0.8)" : "rgba(59, 130, 246, 0.6)"}
+                        filter="url(#soft-glow)"
                         initial={{ opacity: 0 }}
                         animate={{
-                            opacity: [0, 1, 0.8, 1, 0],
-                            r: [1.5, 2.5, 2, 3, 1.5],
-                            scale: [1, 1.3, 1, 1.5, 1]
+                            opacity: [0, 0.8, 0.6, 1, 0],
+                            r: [2, 4, 3, 5, 2],
                         }}
                         transition={{
-                            duration: 3 + (i * 0.2),
-                            delay: i * 0.2,
+                            duration: 4 + (i * 0.3),
+                            delay: i * 0.4,
                             repeat: Infinity,
-                            repeatDelay: 0.5
+                            repeatDelay: 1
                         }}
                     >
                         <animateMotion
-                            dur={`${10 + i} s`}
+                            dur={`${12 + i * 2}s`}
                             repeatCount="indefinite"
-                            begin={`${i * 0.3} s`}
+                            begin={`${i * 0.4}s`}
                             path={i % 3 === 0 ? blueMainPath : i % 3 === 1 ? blueSecondary1 : blueSecondary2}
                         />
                     </motion.circle>
                 ))}
 
-                {/* Punto de encuentro brillante en el centro */}
+                {/* Punto de encuentro con efecto bloom */}
                 <motion.circle
                     cx="600"
                     cy="3180"
-                    r="8"
-                    fill="rgba(255, 255, 255, 0.9)"
-                    filter="url(#ultra-glow-rose)"
+                    r="12"
+                    fill="rgba(255, 255, 255, 0.95)"
+                    filter="url(#soft-glow)"
                     animate={{
-                        opacity: [0.6, 1, 0.6],
-                        r: [6, 10, 6],
-                        scale: [0.9, 1.2, 0.9]
+                        opacity: [0.7, 1, 0.7],
+                        r: [8, 14, 8],
+                        scale: [0.95, 1.15, 0.95]
                     }}
                     transition={{
-                        duration: 2,
+                        duration: 2.5,
                         repeat: Infinity,
                         ease: "easeInOut"
                     }}
